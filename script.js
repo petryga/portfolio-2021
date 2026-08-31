@@ -67,26 +67,22 @@ myApp.init = () => {
 			title: 'Film Buff',
 			skills: 'React | Firebase | API | HTML | CSS - 2020',
 			info: `<p>Uses The Movie DB API and Firebase</p>`,
-			link: 'https://petryga.github.io/filmBuff/',
 		},
 		4: {
 			title: 'Travel From Home',
 			skills: 'React | Firebase | JavaScript | API | SCSS | HTML - 2020',
 			info: `<p>Image Gallery / Travel Journal Combo</p>`,
-			link: 'https://petryga.github.io/Alexandra-Petryga-Project-Five/',
 		},
 		5: {
 			title: 'Medieval Art Meme Gallery',
 			skills: 'JavaScript | 2 APIs | SCSS | HTML - 2020',
 			info: `<p>An app that displays a random famous art piece along with a random dad joke.</p>
 						<p>Uses two APIs - The Cleveland Museum of Art API and Dad Jokes API.</p>`,
-			link: 'https://petryga.github.io/Medieval-Art-Meme-Gallery/',
 		},
 		6: {
 			title: 'Toronto / Vancouver Skyline',
 			skills: 'jQuery | SCSS | HTML - 2020',
 			info: `<p>A widget that was inspired by the breathtaking Toronto & Vancouver skylines</p>`,
-			link: 'https://petryga.github.io/Alexandra-Petryga-Project-Three/',
 		},
 	};
 
@@ -117,9 +113,16 @@ myApp.init = () => {
 		document.getElementById('skills').innerHTML = modalInfo[id].skills;
 		document.getElementById('info').innerHTML = modalInfo[id].info;
 		document.getElementById('img').src = img;
-		document.getElementById('live').onclick = function () {
-			window.open(modalInfo[id].link, '_blank');
-		};
+		const liveBtn = document.getElementById('live');
+		if (modalInfo[id].link) {
+			liveBtn.style.display = '';
+			liveBtn.onclick = function () {
+				window.open(modalInfo[id].link, '_blank');
+			};
+		} else {
+			liveBtn.style.display = 'none';
+			liveBtn.onclick = null;
+		}
 	}
 
 	span.onclick = function () {
